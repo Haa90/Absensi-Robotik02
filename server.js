@@ -9,6 +9,15 @@ const path = require("path");
 const fs = require("fs");
 
 const app = express();
+console.log("=== DIAGNOSTIK RAILWAY ===");
+console.log("__dirname:", __dirname);
+console.log("DATA_DIR:", process.env.DATA_DIR);
+console.log("Public folder:", path.join(__dirname, "public"));
+console.log(
+  "Index HTML exists:",
+  fs.existsSync(path.join(__dirname, "public", "index.html"))
+);
+console.log("==========================");
 if (process.env.NODE_ENV === "production") app.set("trust proxy", 1);
 const PORT = process.env.PORT || 3000;
 if (process.env.NODE_ENV === "production") {
