@@ -1,0 +1,11 @@
+{
+  "name": "Absensi Online Mansaca Robotic",
+  "short_name": "Mansaca Robotic",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#f7fbfa",
+  "theme_color": "#8bd5e2",
+  "description": "Absensi kegiatan ekstrakurikuler Mansaca Robotic MAN 1 Cilacap"
+}

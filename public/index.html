@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#8bd5e2"><meta name="description" content="Absensi online Ekstrakurikuler Robotik">
+  <link rel="manifest" href="/manifest.json"><link rel="icon" href="/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/style.css"><title>Absensi Robotik</title>
+</head>
+<body>
+  <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
+  <main id="app" class="app-shell">
+    <section id="loginView" class="login-layout view">
+      <div class="brand-mark"><img class="brand-logo" src="/logo.png" alt="Logo Mansaca Robotic"><div><b>MANSACA</b><small>ROBOTIC · ABSENSI ONLINE</small></div></div>
+      <div class="login-card">
+        <div class="eyebrow"><span class="live-dot"></span> EKSTRAKURIKULER ROBOTIK</div>
+        <h1>Selamat Datang<br><em>di ruang robotik.</em></h1>
+        <p class="muted">Satu langkah kecil untuk mencatat setiap proses belajarmu.</p>
+        <form id="loginForm" class="form-stack">
+          <label>Username<input name="username" autocomplete="username" placeholder="Masukkan username" required></label>
+          <label>Password / PIN<span class="password-field"><input name="password" type="password" autocomplete="current-password" placeholder="Password admin atau PIN siswa" required><button class="password-toggle" type="button" aria-label="Tampilkan password" aria-pressed="false">◉</button></span></label>
+          <label class="toggle-label"><input name="rememberMe" type="checkbox"> Ingat Saya (7 hari)</label>
+          <button class="btn btn-gold" type="submit">Masuk ke akun <span>↗</span></button>
+          <p id="loginError" class="error-text" role="alert"></p>
+        </form>
+        <div class="login-foot"><span>◈</span> Portal resmi kegiatan Robotik</div>
+      </div>
+      <div class="login-side-note">THINK · BUILD · CREATE</div>
+    </section>
+
+    <section id="studentView" class="dashboard-layout view hidden">
+      <aside class="sidebar">
+        <div class="brand-mark compact"><img class="brand-logo" src="/logo.png" alt="Logo Mansaca Robotic"><div><b>MANSACA</b><small>ROBOTIC · STUDENT SPACE</small></div></div>
+        <div class="side-label">MENU UTAMA</div>
+        <button class="nav-item active" data-page="home"><span>⌂</span> Dashboard</button>
+        <button class="nav-item" data-page="attendance"><span>◷</span> Absensi <i id="navDot"></i></button>
+        <div class="sidebar-bottom"><div class="mini-orbit">✳</div><small>Belajar · Berkarya<br>Berinovasi bersama</small></div>
+      </aside>
+      <div class="main-panel">
+        <header class="topbar"><div><span class="eyebrow">SABTU BERSAMA ROBOTIK</span><div id="todayLabel" class="date-label">Kegiatan rutinan</div></div>
+          <button id="logoutBtn" class="logout-btn">Keluar <span>↗</span></button></header>
+        <section id="homePage" class="page">
+          <div class="welcome-block"><div><div class="eyebrow">STUDENT DASHBOARD</div><h1>Halo, <span id="studentName">Teman Robotik</span><span class="wave">✦</span></h1><p class="muted">Senang melihatmu kembali. Siap membuat sesuatu yang hebat?</p></div><div class="avatar">R</div></div>
+          <div class="info-grid">
+            <article class="info-card class-card"><div class="card-kicker">IDENTITAS SISWA</div><div class="big-value" id="studentClass">—</div><div class="card-caption">Kelas / kelompok belajar</div><div class="card-decoration">⌁</div></article>
+            <article class="info-card status-card"><div class="card-kicker">STATUS KEHADIRAN</div><div class="status-line"><span id="statusIcon" class="status-icon">◷</span><strong id="statusText">Belum absen</strong></div><div class="card-caption" id="statusCaption">Absensi dibuka sesuai hari dan jam yang ditentukan admin.</div></article>
+          </div>
+          <article class="material-card"><div class="material-top"><span class="material-icon">✳</span><span class="card-kicker">AGENDA MINGGU INI</span><span class="material-tag">MATERI</span></div><h2 id="activityTitle">Rutinan Ekstrakurikuler Robotik</h2><p id="materialText">Materi kegiatan akan diumumkan oleh admin.</p><div class="material-bottom"><span>◈ Belajar dari ide menjadi karya</span><span class="sparkle">✦</span></div></article>
+          <div class="home-action"><div><b>Sudah mengikuti kegiatan hari ini?</b><p class="muted">Ceritakan satu hal yang kamu pelajari.</p></div><button id="goAttendance" class="btn btn-dark">Buka absensi <span>→</span></button></div>
+        </section>
+        <section id="attendancePage" class="page hidden">
+          <div class="page-heading"><div class="eyebrow">CATAT KEHADIRANMU</div><h1>Absensi <em>rutinan.</em></h1><p class="muted">Tulis satu tanggapan singkat tentang kegiatan hari ini.</p></div>
+          <div class="attendance-wrap">
+            <div class="attendance-status"><div class="attendance-symbol">✳</div><div><span class="card-kicker">STATUS ABSENSI</span><h2 id="attendanceStatus">Siap untuk absen?</h2><p id="attendanceHint">Pastikan kamu sudah mengikuti kegiatan.</p></div></div>
+            <form id="attendanceForm" class="response-form"><div class="location-check"><div class="location-heading"><span class="location-pin">⌖</span><div><b>Verifikasi lokasi</b><small>Absensi hanya berlaku dalam radius 100 meter dari MAN 1 Cilacap.</small></div></div><p id="locationStatus" class="location-status">Lokasi GPS akan diperiksa saat kamu mengirim absensi.</p></div><label for="responseInput">Apa hal menarik yang kamu dapatkan hari ini?</label><textarea id="responseInput" maxlength="500" placeholder="Contoh: Hari ini saya belajar merangkai sensor dan memahami cara kerjanya..." required></textarea><div class="textarea-foot"><span>Minimal satu kalimat · Maksimal 500 karakter</span><span id="charCount">0/500</span></div><button id="submitAttendance" class="btn btn-gold full" type="submit">Verifikasi lokasi &amp; kirim <span>↗</span></button><p id="attendanceError" class="error-text" role="alert"></p></form>
+          </div>
+          <button class="back-link" id="backHome">← Kembali ke dashboard</button>
+        </section>
+        <section id="adminPage" class="page hidden">
+          <div class="page-heading"><div class="eyebrow">PUSAT KENDALI</div><h1>Admin <em>panel.</em></h1><p class="muted">Kelola peserta, agenda, dan rekap absensi.</p></div>
+          <div class="admin-stats"><article class="stat-card"><span>Total siswa</span><b id="totalStudents">0</b></article><article class="stat-card"><span>Hadir hari ini</span><b id="todayCount">0</b></article><article class="stat-card"><span>Terikat perangkat</span><b id="boundCount">0</b></article></div>
+          <div class="admin-grid">
+            <form id="settingsForm" class="admin-card"><h2>Pengaturan kegiatan</h2><label>Judul kegiatan<input name="activity_title" required></label><label>Materi minggu ini<textarea name="material" required></textarea><small id="materialUpdated" class="audit-note">Belum ada perubahan materi yang tercatat.</small></label><div class="time-grid"><label>Mulai<input name="attendance_start" type="time" required></label><label>Selesai<input name="attendance_end" type="time" required></label></div><fieldset class="day-picker"><legend>Hari absensi aktif</legend><div class="day-options"><label><input type="checkbox" name="attendance_day" value="Mon"> Senin</label><label><input type="checkbox" name="attendance_day" value="Tue"> Selasa</label><label><input type="checkbox" name="attendance_day" value="Wed"> Rabu</label><label><input type="checkbox" name="attendance_day" value="Thu"> Kamis</label><label><input type="checkbox" name="attendance_day" value="Fri"> Jumat</label><label><input type="checkbox" name="attendance_day" value="Sat"> Sabtu</label><label><input type="checkbox" name="attendance_day" value="Sun"> Minggu</label></div></fieldset><label class="toggle-label"><input name="attendance_enabled" type="checkbox"> Aktifkan absensi sesuai hari yang dipilih</label><button class="btn btn-dark full">Simpan pengaturan</button></form>
+            <form id="studentForm" class="admin-card"><h2>Tambah siswa</h2><label>Nama lengkap<input name="name" required></label><label>Username<input name="username" required></label><label>Kelas<input name="className" required></label><label>PIN awal siswa<span class="password-field"><input name="password" type="password" inputmode="numeric" pattern="[0-9]{6}" minlength="6" maxlength="6" autocomplete="new-password" placeholder="6 angka" title="Masukkan tepat 6 angka" required><button class="password-toggle" type="button" aria-label="Tampilkan PIN" aria-pressed="false">◉</button></span></label><button class="btn btn-gold full">Buat akun siswa</button></form>
+          </div>
+          <form id="adminPasswordForm" class="admin-card"><h2>Keamanan administrator</h2><label>Password saat ini<span class="password-field"><input name="currentPassword" type="password" autocomplete="current-password" required><button class="password-toggle" type="button" aria-label="Tampilkan password" aria-pressed="false">◉</button></span></label><label>Password baru (minimal 12 karakter)<span class="password-field"><input name="newPassword" type="password" minlength="12" autocomplete="new-password" required><button class="password-toggle" type="button" aria-label="Tampilkan password" aria-pressed="false">◉</button></span></label><button class="btn btn-dark full">Perbarui password admin</button><p id="adminPasswordMessage" class="error-text" role="status"></p></form>
+          <div class="admin-grid admin-extra-grid">
+            <form id="adminCreateForm" class="admin-card"><h2>Tambah administrator</h2><p class="muted">Semua admin memiliki hak akses dan fitur yang sama.</p><label>Nama lengkap<input name="name" required></label><label>Username<input name="username" required></label><label>Password awal (minimal 12 karakter)<span class="password-field"><input name="password" type="password" minlength="12" autocomplete="new-password" required><button class="password-toggle" type="button" aria-label="Tampilkan password" aria-pressed="false">◉</button></span></label><button class="btn btn-gold full">Buat akun admin</button></form>
+            <div class="admin-card table-card"><div class="table-heading"><h2>Daftar administrator</h2><span>Kelola akun admin</span></div><div class="table-scroll"><table><thead><tr><th>Nama</th><th>Username</th><th>Aksi</th></tr></thead><tbody id="adminsTable"></tbody></table></div></div>
+          </div>
+          <div class="admin-card table-card"><div class="table-heading"><h2>Riwayat perubahan materi</h2><span>Hanya terlihat oleh admin</span></div><div class="table-scroll"><table><thead><tr><th>Waktu</th><th>Diubah oleh</th><th>Bagian</th><th>Perubahan</th></tr></thead><tbody id="materialHistoryTable"></tbody></table></div></div>
+          <div class="admin-card table-card"><div class="table-heading"><h2>Daftar siswa</h2><span>Kelola ikatan perangkat</span></div><div class="table-scroll"><table><thead><tr><th>Nama</th><th>Kelas</th><th>Perangkat</th><th>Aksi</th></tr></thead><tbody id="studentsTable"></tbody></table></div></div>
+          <div class="admin-card table-card"><div class="table-heading"><h2>Riwayat absensi</h2><span>250 catatan terbaru</span></div><div class="table-scroll"><table><thead><tr><th>Tanggal</th><th>Nama</th><th>Kelas</th><th>Tanggapan</th></tr></thead><tbody id="recordsTable"></tbody></table></div></div>
+        </section>
+      </div>
+    </section>
+  </main>
+  <div id="toast" class="toast" role="status"><span class="toast-check">✓</span><div><b>Sudah Absen!</b><small>Absensimu berhasil disimpan.</small></div></div>
+  <div id="modal" class="modal hidden"><div class="modal-card"><div class="modal-icon">✓</div><h2 id="modalTitle">Berhasil</h2><p id="modalText">Data berhasil disimpan.</p><button id="modalClose" class="btn btn-dark full">Mengerti</button></div></div>
+  <script src="/app.js"></script>
+</body></html>
